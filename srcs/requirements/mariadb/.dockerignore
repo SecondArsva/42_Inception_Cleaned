@@ -1,0 +1,23 @@
+# Git / editor
+.git
+.gitignore
+.vscode
+.idea
+
+# Docs / markdown
+*.md
+
+# Logs y temporales
+*.log
+*.tmp
+*.swp
+
+# Backups y dumps locales
+*.sql
+*.sql.gz
+
+# Secrets accidentales
+.env
+.env.*
+secrets/
+credentials*

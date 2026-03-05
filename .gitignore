@@ -1,0 +1,25 @@
+# ===== Inception =====
+
+# Secrets (nunca al repo)
+secrets/*
+!secrets/.keep
+
+# Environment variables
+srcs/.env
+
+# Persistent data
+data/
+
+# SSL certificates
+*.crt
+*.key
+*.pem
+
+# Docker / runtime
+*.log
+*.pid
+
+# Editor / OS junk
+.vscode/
+.idea/
+.DS_Store

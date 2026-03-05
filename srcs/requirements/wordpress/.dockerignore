@@ -1,0 +1,32 @@
+# Git / editor
+.git
+.gitignore
+.vscode
+.idea
+
+# Docs
+*.md
+
+# Logs / temporales
+*.log
+*.tmp
+*.swp
+
+# Cache y uploads locales
+wp-content/cache/
+wp-content/uploads/
+
+# Backups
+*.zip
+*.tar
+*.tar.gz
+
+# Node / frontend basura (si alguien la lía)
+node_modules/
+npm-debug.log
+yarn.lock
+
+# Secrets
+.env
+.env.*
+secrets/

@@ -1,0 +1,25 @@
+# Git / editor
+.git
+.gitignore
+.vscode
+.idea
+
+# Docs
+*.md
+
+# Logs
+*.log
+
+# Certificados locales (si los generas fuera)
+*.key
+*.crt
+*.pem
+
+# Secrets
+.env
+.env.*
+secrets/
+
+# Archivos basura
+.DS_Store
+Thumbs.db
