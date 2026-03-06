@@ -27,7 +27,7 @@ chown -R mysql:mysql /run/mysqld /var/lib/mysql
 mkdir -p /var/log/mysql
 chown -R mysql:mysql /var/log/mysql
 
-if [ ! -d "/var/lib/mysql/mysql" ]; then
+if [ ! -d "/var/lib/mysql/${MARIADB_DATABASE}" ]; then
   echo "[mariadb] Initializing database (first run)"
   mysql_install_db --user=mysql --datadir=/var/lib/mysql
 

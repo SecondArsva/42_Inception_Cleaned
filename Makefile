@@ -1,7 +1,18 @@
 NAME := inception
 COMPOSE := docker compose -p $(NAME) -f srcs/docker-compose.yml
 
-.PHONY: all build up down stop restart clean fclean re ps logs
+ENV_FILE := srcs/.env
+
+# Falla si no existe el .env
+ifeq (,$(wildcard $(ENV_FILE)))
+$(error Missing $(ENV_FILE). Copy srcs/.env.example to srcs/.env and fill the values.)
+endif
+
+# Carga variables del .env para usarlas en Make
+include $(ENV_FILE)
+export
+
+.PHONY: all build up down stop restart clean fclean purge re ps logs
 
 all: up
 
@@ -26,11 +37,16 @@ ps:
 logs:
 	$(COMPOSE) logs -f
 
-clean:
-	$(COMPOSE) down -v --remove-orphans
+# No borra datos persistentes
+clean: down
 
+# Limpieza docker fuerte
 fclean: clean
 	docker system prune -af --volumes
 
-re: fclean all
+# Reset total (borra datos persistentes del host)
+purge: fclean
+	sudo rm -rf $(DATA_PATH)/mariadb/*
+	sudo rm -rf $(DATA_PATH)/wordpress/*
 
+re: fclean all
